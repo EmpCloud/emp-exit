@@ -301,6 +301,46 @@
     "dark": "深色",
     "system": "跟随系统"
   },
+  "fnfList": {
+    "title": "最终结算",
+    "subtitle": "管理最终结算计算、审批和付款。",
+    "allStatuses": "所有状态",
+    "loading": "正在加载结算",
+    "count_one": "{{count}} 项结算",
+    "count_other": "{{count}} 项结算",
+    "emptyTitle": "暂无最终结算",
+    "emptyDescription": "结算从离职申请中创建。打开离职申请并计算最终结算后即可在此查看。",
+    "viewExits": "查看离职申请",
+    "view": "查看",
+    "workflow": "结算流程",
+    "status": { "draft": "草稿", "calculated": "已计算", "approved": "已批准", "paid": "已支付" },
+    "table": { "employee": "员工", "lastWorkingDate": "最后工作日", "netPayable": "应付净额", "status": "状态", "actions": "操作" }
+  },
+  "interviews": {
+    "title": "离职面谈",
+    "subtitle": "查看和管理已安排的离职面谈。",
+    "manageTemplates": "管理模板",
+    "allStatuses": "所有状态",
+    "loading": "正在加载面谈",
+    "count_one": "{{count}} 场面谈",
+    "count_other": "{{count}} 场面谈",
+    "emptyTitle": "暂无离职面谈",
+    "emptyDescription": "面谈从离职申请中安排。打开离职申请，并使用面谈选项卡进行安排。",
+    "viewExits": "查看离职申请",
+    "view": "查看",
+    "status": {
+      "scheduled": "已安排",
+      "completed": "已完成",
+      "skipped": "已跳过"
+    },
+    "table": {
+      "employee": "员工",
+      "scheduled": "安排日期",
+      "rating": "评分",
+      "status": "状态",
+      "actions": "操作"
+    }
+  },
   "exitTypes": {
     "resignation": "辞职",
     "termination": "解雇",

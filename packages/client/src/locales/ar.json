@@ -301,6 +301,46 @@
     "dark": "داكن",
     "system": "النظام"
   },
+  "fnfList": {
+    "title": "التسويات النهائية",
+    "subtitle": "إدارة حسابات التسوية النهائية والموافقات والمدفوعات.",
+    "allStatuses": "جميع الحالات",
+    "loading": "جارٍ تحميل التسويات",
+    "count_one": "تسوية واحدة",
+    "count_other": "{{count}} تسويات",
+    "emptyTitle": "لا توجد تسويات نهائية بعد",
+    "emptyDescription": "تُنشأ التسويات من طلب إنهاء الخدمة. افتح الطلب واحسب التسوية النهائية لعرضها هنا.",
+    "viewExits": "عرض حالات الخروج",
+    "view": "عرض",
+    "workflow": "مسار التسوية",
+    "status": { "draft": "مسودة", "calculated": "محسوبة", "approved": "معتمدة", "paid": "مدفوعة" },
+    "table": { "employee": "الموظف", "lastWorkingDate": "آخر يوم عمل", "netPayable": "صافي المستحق", "status": "الحالة", "actions": "الإجراءات" }
+  },
+  "interviews": {
+    "title": "مقابلات إنهاء الخدمة",
+    "subtitle": "عرض وإدارة مقابلات إنهاء الخدمة المجدولة.",
+    "manageTemplates": "إدارة القوالب",
+    "allStatuses": "جميع الحالات",
+    "loading": "جارٍ تحميل المقابلات",
+    "count_one": "مقابلة واحدة",
+    "count_other": "{{count}} مقابلات",
+    "emptyTitle": "لا توجد مقابلات إنهاء خدمة بعد",
+    "emptyDescription": "تُجدول المقابلات من طلب إنهاء الخدمة. افتح طلباً واستخدم علامة تبويب المقابلة لجدولتها.",
+    "viewExits": "عرض حالات الخروج",
+    "view": "عرض",
+    "status": {
+      "scheduled": "مجدولة",
+      "completed": "مكتملة",
+      "skipped": "تم تخطيها"
+    },
+    "table": {
+      "employee": "الموظف",
+      "scheduled": "الموعد",
+      "rating": "التقييم",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    }
+  },
   "exitTypes": {
     "resignation": "استقالة",
     "termination": "إنهاء خدمة",

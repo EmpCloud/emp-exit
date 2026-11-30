@@ -301,6 +301,46 @@
     "dark": "Dunkel",
     "system": "System"
   },
+  "fnfList": {
+    "title": "Endabrechnungen",
+    "subtitle": "Berechnungen, Genehmigungen und Zahlungen der Endabrechnung verwalten.",
+    "allStatuses": "Alle Status",
+    "loading": "Abrechnungen werden geladen",
+    "count_one": "{{count}} Abrechnung",
+    "count_other": "{{count}} Abrechnungen",
+    "emptyTitle": "Noch keine Endabrechnungen",
+    "emptyDescription": "Endabrechnungen werden aus einem Austrittsantrag erstellt. Öffnen Sie einen Austritt und berechnen Sie die Endabrechnung.",
+    "viewExits": "Austritte anzeigen",
+    "view": "Anzeigen",
+    "workflow": "Abrechnungsablauf",
+    "status": { "draft": "Entwurf", "calculated": "Berechnet", "approved": "Genehmigt", "paid": "Bezahlt" },
+    "table": { "employee": "Mitarbeiter", "lastWorkingDate": "Letzter Arbeitstag", "netPayable": "Nettoauszahlung", "status": "Status", "actions": "Aktionen" }
+  },
+  "interviews": {
+    "title": "Austrittsgespräche",
+    "subtitle": "Geplante Austrittsgespräche anzeigen und verwalten.",
+    "manageTemplates": "Vorlagen verwalten",
+    "allStatuses": "Alle Status",
+    "loading": "Gespräche werden geladen",
+    "count_one": "{{count}} Gespräch",
+    "count_other": "{{count}} Gespräche",
+    "emptyTitle": "Noch keine Austrittsgespräche",
+    "emptyDescription": "Gespräche werden über einen Austrittsantrag geplant. Öffnen Sie einen Austritt und verwenden Sie die Registerkarte Gespräch.",
+    "viewExits": "Austritte anzeigen",
+    "view": "Anzeigen",
+    "status": {
+      "scheduled": "Geplant",
+      "completed": "Abgeschlossen",
+      "skipped": "Übersprungen"
+    },
+    "table": {
+      "employee": "Mitarbeiter",
+      "scheduled": "Geplant",
+      "rating": "Bewertung",
+      "status": "Status",
+      "actions": "Aktionen"
+    }
+  },
   "exitTypes": {
     "resignation": "Eigenkündigung",
     "termination": "Beendigung",

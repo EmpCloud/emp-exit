@@ -301,6 +301,46 @@
     "dark": "Sombre",
     "system": "Système"
   },
+  "fnfList": {
+    "title": "Soldes de tout compte",
+    "subtitle": "Gérez les calculs, validations et paiements du solde final.",
+    "allStatuses": "Tous les statuts",
+    "loading": "Chargement des soldes",
+    "count_one": "{{count}} solde",
+    "count_other": "{{count}} soldes",
+    "emptyTitle": "Aucun solde de tout compte",
+    "emptyDescription": "Les soldes sont créés depuis une demande de départ. Ouvrez un départ et calculez son solde final pour l’afficher ici.",
+    "viewExits": "Voir les départs",
+    "view": "Voir",
+    "workflow": "Processus de règlement",
+    "status": { "draft": "Brouillon", "calculated": "Calculé", "approved": "Approuvé", "paid": "Payé" },
+    "table": { "employee": "Employé", "lastWorkingDate": "Dernier jour travaillé", "netPayable": "Net à payer", "status": "Statut", "actions": "Actions" }
+  },
+  "interviews": {
+    "title": "Entretiens de départ",
+    "subtitle": "Consultez et gérez les entretiens de départ planifiés.",
+    "manageTemplates": "Gérer les modèles",
+    "allStatuses": "Tous les statuts",
+    "loading": "Chargement des entretiens",
+    "count_one": "{{count}} entretien",
+    "count_other": "{{count}} entretiens",
+    "emptyTitle": "Aucun entretien de départ",
+    "emptyDescription": "Les entretiens sont planifiés depuis une demande de départ. Ouvrez un départ et utilisez l’onglet Entretien pour en planifier un.",
+    "viewExits": "Voir les départs",
+    "view": "Voir",
+    "status": {
+      "scheduled": "Planifié",
+      "completed": "Terminé",
+      "skipped": "Ignoré"
+    },
+    "table": {
+      "employee": "Employé",
+      "scheduled": "Planifié",
+      "rating": "Évaluation",
+      "status": "Statut",
+      "actions": "Actions"
+    }
+  },
   "exitTypes": {
     "resignation": "Démission",
     "termination": "Licenciement",
