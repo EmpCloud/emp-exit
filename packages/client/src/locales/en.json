@@ -301,6 +301,46 @@
     "dark": "Dark",
     "system": "System"
   },
+  "fnfList": {
+    "title": "Full & Final Settlements",
+    "subtitle": "Manage FnF calculations, approvals, and payments.",
+    "allStatuses": "All Statuses",
+    "loading": "Loading settlements",
+    "count_one": "{{count}} settlement",
+    "count_other": "{{count}} settlements",
+    "emptyTitle": "No FnF settlements yet",
+    "emptyDescription": "FnF settlements are created from an exit request. Open an exit and calculate its full and final settlement to see it here.",
+    "viewExits": "View Exits",
+    "view": "View",
+    "workflow": "Settlement Workflow",
+    "status": { "draft": "Draft", "calculated": "Calculated", "approved": "Approved", "paid": "Paid" },
+    "table": { "employee": "Employee", "lastWorkingDate": "Last Working Date", "netPayable": "Net Payable", "status": "Status", "actions": "Actions" }
+  },
+  "interviews": {
+    "title": "Exit Interviews",
+    "subtitle": "View and manage scheduled exit interviews.",
+    "manageTemplates": "Manage Templates",
+    "allStatuses": "All Statuses",
+    "loading": "Loading interviews",
+    "count_one": "{{count}} interview",
+    "count_other": "{{count}} interviews",
+    "emptyTitle": "No exit interviews yet",
+    "emptyDescription": "Interviews are scheduled from an exit request. Open an exit and use its Interview tab to schedule one.",
+    "viewExits": "View Exits",
+    "view": "View",
+    "status": {
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "skipped": "Skipped"
+    },
+    "table": {
+      "employee": "Employee",
+      "scheduled": "Scheduled",
+      "rating": "Rating",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
   "exitTypes": {
     "resignation": "Resignation",
     "termination": "Termination",

@@ -287,14 +287,26 @@ export function AttritionPredictionPage() {
   async function fetchData() {
     setLoading(true);
     try {
-      const [dashRes, hrRes, trendRes] = await Promise.all([
+      const results = await Promise.allSettled([
         apiGet<FlightRiskDashboard>("/predictions/dashboard"),
         apiGet<HighRiskEmployee[]>("/predictions/high-risk"),
         apiGet<PredictionTrend[]>("/predictions/trends"),
       ]);
-      if (dashRes.success) setDashboard(dashRes.data!);
-      if (hrRes.success) setHighRisk(hrRes.data || []);
-      if (trendRes.success) setTrends(trendRes.data || []);
+      const [dashResult, highRiskResult, trendResult] = results;
+      const dashRes = dashResult.status === "fulfilled" ? dashResult.value : null;
+      const hrRes = highRiskResult.status === "fulfilled" ? highRiskResult.value : null;
+      const trendRes = trendResult.status === "fulfilled" ? trendResult.value : null;
+
+      if (dashRes?.success) setDashboard(dashRes.data!);
+      if (hrRes?.success) setHighRisk(hrRes.data || []);
+      if (trendRes?.success) setTrends(trendRes.data || []);
+
+      const failureCount = results.filter((result) => result.status === "rejected").length;
+      if (failureCount === results.length) {
+        toast.error("Failed to load prediction data");
+      } else if (failureCount > 0) {
+        toast.error("Some prediction data could not be loaded");
+      }
     } catch {
       toast.error("Failed to load prediction data");
     } finally {

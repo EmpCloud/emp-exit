@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   MessageSquare,
   Clock,
@@ -31,32 +32,33 @@ interface InterviewListItem {
 }
 
 const STATUS_FILTERS = [
-  { value: "", label: "All Statuses" },
-  { value: "scheduled", label: "Scheduled" },
-  { value: "completed", label: "Completed" },
-  { value: "skipped", label: "Skipped" },
+  { value: "", labelKey: "interviews.allStatuses" },
+  { value: "scheduled", labelKey: "interviews.status.scheduled" },
+  { value: "completed", labelKey: "interviews.status.completed" },
+  { value: "skipped", labelKey: "interviews.status.skipped" },
 ];
 
-const STATUS_CONFIG: Record<string, { bg: string; label: string; icon: React.ReactNode }> = {
+const STATUS_CONFIG: Record<string, { bg: string; labelKey: string; icon: React.ReactNode }> = {
   scheduled: {
     bg: "bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300",
-    label: "Scheduled",
+    labelKey: "interviews.status.scheduled",
     icon: <Clock className="h-3.5 w-3.5" />,
   },
   completed: {
     bg: "bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-300",
-    label: "Completed",
+    labelKey: "interviews.status.completed",
     icon: <CheckCircle2 className="h-3.5 w-3.5" />,
   },
   skipped: {
     bg: "bg-muted text-muted-foreground",
-    label: "Skipped",
+    labelKey: "interviews.status.skipped",
     icon: <SkipForward className="h-3.5 w-3.5" />,
   },
 };
 
 export function InterviewListPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [interviews, setInterviews] = useState<InterviewListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState("");
@@ -80,7 +82,7 @@ export function InterviewListPage() {
   }, [fetchInterviews]);
 
   if (loading) {
-    return <div className="surface-card"><LoadingState /></div>;
+    return <div className="surface-card"><LoadingState label={t("interviews.loading")} /></div>;
   }
 
   return (
@@ -90,9 +92,9 @@ export function InterviewListPage() {
         <PageHeaderContent>
           <PageTitle className="flex items-center gap-2">
             <MessageSquare aria-hidden="true" className="size-6 text-primary" />
-            Exit Interviews
+            {t("interviews.title")}
           </PageTitle>
-          <PageDescription>View and manage scheduled exit interviews.</PageDescription>
+          <PageDescription>{t("interviews.subtitle")}</PageDescription>
         </PageHeaderContent>
         <PageActions>
         <Button
@@ -100,7 +102,7 @@ export function InterviewListPage() {
           variant="secondary"
         >
           <Calendar aria-hidden="true" className="size-4" />
-          Manage Templates
+          {t("interviews.manageTemplates")}
         </Button>
         </PageActions>
       </PageHeader>
@@ -113,28 +115,28 @@ export function InterviewListPage() {
           className="sm:max-w-64"
         >
           {STATUS_FILTERS.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
+            <option key={opt.value} value={opt.value}>{t(opt.labelKey)}</option>
           ))}
         </Select>
         <span className="text-sm text-muted-foreground">
-          {interviews.length} interview{interviews.length === 1 ? "" : "s"}
+          {t("interviews.count", { count: interviews.length })}
         </span>
       </div>
 
       {/* List */}
       {interviews.length === 0 ? (
-        <div className="surface-card"><EmptyState icon={MessageSquare} title="No exit interviews yet" description="Interviews are scheduled from an exit request. Open an exit and use its Interview tab to schedule one." action={<Button onClick={() => navigate("/exits")}>View Exits</Button>} /></div>
+        <div className="surface-card"><EmptyState icon={MessageSquare} title={t("interviews.emptyTitle")} description={t("interviews.emptyDescription")} action={<Button onClick={() => navigate("/exits")}>{t("interviews.viewExits")}</Button>} /></div>
       ) : (
         <TableShell>
           <TableScroll>
           <Table>
             <thead>
               <tr>
-                <th scope="col">Employee</th>
-                <th scope="col">Scheduled</th>
-                <th scope="col">Rating</th>
-                <th scope="col">Status</th>
-                <th scope="col"><span className="sr-only">Actions</span></th>
+                <th scope="col">{t("interviews.table.employee")}</th>
+                <th scope="col">{t("interviews.table.scheduled")}</th>
+                <th scope="col">{t("interviews.table.rating")}</th>
+                <th scope="col">{t("interviews.table.status")}</th>
+                <th scope="col"><span className="sr-only">{t("interviews.table.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -165,7 +167,7 @@ export function InterviewListPage() {
                         )}
                       >
                         {cfg.icon}
-                        {cfg.label}
+                        {t(cfg.labelKey)}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
@@ -174,7 +176,7 @@ export function InterviewListPage() {
                         className="inline-flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-700 dark:text-rose-300"
                       >
                         <Eye className="h-4 w-4" />
-                        View
+                        {t("interviews.view")}
                       </button>
                     </td>
                   </tr>

@@ -5,7 +5,24 @@
 // ============================================================================
 
 import { getDB } from "../../db/adapters";
-import { logger } from "../../utils/logger";
+import { getEmpCloudDB } from "../../db/empcloud";
+
+function mysqlRows<T>(result: any): T[] {
+  return Array.isArray(result) && Array.isArray(result[0]) ? result[0] : result;
+}
+
+function completeYearsBetween(startValue: string | Date, endValue: string | Date): number {
+  const start = new Date(startValue);
+  const end = new Date(endValue);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return 0;
+
+  let years = end.getUTCFullYear() - start.getUTCFullYear();
+  const anniversaryNotReached =
+    end.getUTCMonth() < start.getUTCMonth() ||
+    (end.getUTCMonth() === start.getUTCMonth() && end.getUTCDate() < start.getUTCDate());
+  if (anniversaryNotReached) years -= 1;
+  return Math.max(0, years);
+}
 
 /**
  * Get attrition rate — exits per month / avg headcount.
@@ -58,24 +75,58 @@ export async function getReasonBreakdown(orgId: number) {
  */
 export async function getDepartmentTrends(orgId: number) {
   const db = getDB();
+  const empDb = getEmpCloudDB();
 
-  const rows = await db.raw<any>(
+  const result = await db.raw<any>(
     `SELECT
-       COALESCE(d.name, 'Unknown') AS department,
+       er.employee_id,
        DATE_FORMAT(er.created_at, '%Y-%m') AS month,
        COUNT(*) AS exit_count
      FROM exit_requests er
-     LEFT JOIN empcloud.users u ON u.id = er.employee_id
-     LEFT JOIN empcloud.organization_departments d ON d.id = u.department_id
      WHERE er.organization_id = ?
        AND er.status NOT IN ('cancelled')
-     GROUP BY department, month
-     ORDER BY month ASC, exit_count DESC`,
+     GROUP BY er.employee_id, month
+     ORDER BY month ASC`,
     [orgId],
   );
+  const rows = mysqlRows<{ employee_id: number; month: string; exit_count: number }>(result);
+  if (rows.length === 0) return [];
 
-  const data = Array.isArray(rows) && Array.isArray(rows[0]) ? rows[0] : rows;
-  return data;
+  const employeeIds = [...new Set(rows.map((row) => Number(row.employee_id)))];
+  const users = await empDb("users")
+    .where({ organization_id: orgId })
+    .whereIn("id", employeeIds)
+    .select("id", "department_id");
+  const departmentIds = [
+    ...new Set(users.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
+  ];
+  const departments = departmentIds.length
+    ? await empDb("organization_departments")
+        .where({ organization_id: orgId })
+        .whereIn("id", departmentIds)
+        .select("id", "name")
+    : [];
+
+  const userDepartment = new Map(users.map((user: any) => [Number(user.id), user.department_id]));
+  const departmentNames = new Map(
+    departments.map((department: any) => [Number(department.id), String(department.name)]),
+  );
+  const totals = new Map<string, number>();
+  for (const row of rows) {
+    const departmentId = userDepartment.get(Number(row.employee_id));
+    const department = departmentId == null
+      ? "Unknown"
+      : departmentNames.get(Number(departmentId)) || "Unknown";
+    const key = `${department}\u0000${row.month}`;
+    totals.set(key, (totals.get(key) || 0) + Number(row.exit_count));
+  }
+
+  return Array.from(totals.entries())
+    .map(([key, exit_count]) => {
+      const [department, month] = key.split("\u0000");
+      return { department, month, exit_count };
+    })
+    .sort((a, b) => a.month.localeCompare(b.month) || b.exit_count - a.exit_count);
 }
 
 /**
@@ -83,29 +134,50 @@ export async function getDepartmentTrends(orgId: number) {
  */
 export async function getTenureDistribution(orgId: number) {
   const db = getDB();
+  const empDb = getEmpCloudDB();
 
-  const rows = await db.raw<any>(
+  const result = await db.raw<any>(
     `SELECT
-       CASE
-         WHEN TIMESTAMPDIFF(YEAR, u.date_of_joining, COALESCE(er.actual_exit_date, er.last_working_date, er.created_at)) < 1 THEN '< 1 year'
-         WHEN TIMESTAMPDIFF(YEAR, u.date_of_joining, COALESCE(er.actual_exit_date, er.last_working_date, er.created_at)) BETWEEN 1 AND 2 THEN '1-2 years'
-         WHEN TIMESTAMPDIFF(YEAR, u.date_of_joining, COALESCE(er.actual_exit_date, er.last_working_date, er.created_at)) BETWEEN 3 AND 5 THEN '3-5 years'
-         WHEN TIMESTAMPDIFF(YEAR, u.date_of_joining, COALESCE(er.actual_exit_date, er.last_working_date, er.created_at)) BETWEEN 6 AND 10 THEN '6-10 years'
-         ELSE '10+ years'
-       END AS bucket,
-       COUNT(*) AS count
+       er.employee_id,
+       COALESCE(er.actual_exit_date, er.last_working_date, er.created_at) AS exit_date
      FROM exit_requests er
-     LEFT JOIN empcloud.users u ON u.id = er.employee_id
      WHERE er.organization_id = ?
-       AND er.status NOT IN ('cancelled')
-       AND u.date_of_joining IS NOT NULL
-     GROUP BY bucket
-     ORDER BY count DESC`,
+       AND er.status NOT IN ('cancelled')`,
     [orgId],
   );
+  const rows = mysqlRows<{ employee_id: number; exit_date: string | Date }>(result);
+  if (rows.length === 0) return [];
 
-  const data = Array.isArray(rows) && Array.isArray(rows[0]) ? rows[0] : rows;
-  return data;
+  const employeeIds = [...new Set(rows.map((row) => Number(row.employee_id)))];
+  const users = await empDb("users")
+    .where({ organization_id: orgId })
+    .whereIn("id", employeeIds)
+    .whereNotNull("date_of_joining")
+    .select("id", "date_of_joining");
+  const joiningDates = new Map(
+    users.map((user: any) => [Number(user.id), user.date_of_joining as string | Date]),
+  );
+  const counts = new Map<string, number>();
+
+  for (const row of rows) {
+    const joinedAt = joiningDates.get(Number(row.employee_id));
+    if (!joinedAt) continue;
+    const years = completeYearsBetween(joinedAt, row.exit_date);
+    const bucket = years < 1
+      ? "< 1 year"
+      : years <= 2
+        ? "1-2 years"
+        : years <= 5
+          ? "3-5 years"
+          : years <= 10
+            ? "6-10 years"
+            : "10+ years";
+    counts.set(bucket, (counts.get(bucket) || 0) + 1);
+  }
+
+  return Array.from(counts.entries())
+    .map(([bucket, count]) => ({ bucket, count }))
+    .sort((a, b) => b.count - a.count);
 }
 
 /**

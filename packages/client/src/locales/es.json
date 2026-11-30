@@ -301,6 +301,46 @@
     "dark": "Oscuro",
     "system": "Sistema"
   },
+  "fnfList": {
+    "title": "Liquidaciones finales",
+    "subtitle": "Gestiona los cálculos, aprobaciones y pagos de la liquidación final.",
+    "allStatuses": "Todos los estados",
+    "loading": "Cargando liquidaciones",
+    "count_one": "{{count}} liquidación",
+    "count_other": "{{count}} liquidaciones",
+    "emptyTitle": "Aún no hay liquidaciones finales",
+    "emptyDescription": "Las liquidaciones se crean desde una solicitud de salida. Abre una salida y calcula su liquidación final para verla aquí.",
+    "viewExits": "Ver salidas",
+    "view": "Ver",
+    "workflow": "Flujo de liquidación",
+    "status": { "draft": "Borrador", "calculated": "Calculada", "approved": "Aprobada", "paid": "Pagada" },
+    "table": { "employee": "Empleado", "lastWorkingDate": "Último día laboral", "netPayable": "Importe neto", "status": "Estado", "actions": "Acciones" }
+  },
+  "interviews": {
+    "title": "Entrevistas de salida",
+    "subtitle": "Consulta y gestiona las entrevistas de salida programadas.",
+    "manageTemplates": "Gestionar plantillas",
+    "allStatuses": "Todos los estados",
+    "loading": "Cargando entrevistas",
+    "count_one": "{{count}} entrevista",
+    "count_other": "{{count}} entrevistas",
+    "emptyTitle": "Aún no hay entrevistas de salida",
+    "emptyDescription": "Las entrevistas se programan desde una solicitud de salida. Abre una salida y usa la pestaña Entrevista para programar una.",
+    "viewExits": "Ver salidas",
+    "view": "Ver",
+    "status": {
+      "scheduled": "Programada",
+      "completed": "Completada",
+      "skipped": "Omitida"
+    },
+    "table": {
+      "employee": "Empleado",
+      "scheduled": "Programada",
+      "rating": "Valoración",
+      "status": "Estado",
+      "actions": "Acciones"
+    }
+  },
   "exitTypes": {
     "resignation": "Renuncia",
     "termination": "Terminación",
