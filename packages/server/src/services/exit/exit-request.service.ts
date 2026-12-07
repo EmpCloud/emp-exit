@@ -155,6 +155,26 @@ export async function listExits(
 
   const filters: Record<string, any> = { organization_id: orgId };
 
+  // Exit requests live in a separate database from EmpCloud users. Exclude
+  // orphaned employee references before pagination so they don't appear as
+  // "Deleted employee" rows in either the Exits list or the KT exit picker,
+  // and so the result count reflects only employees in this organization.
+  const empDb = getEmpCloudDB();
+  const employeesInOrg = await empDb("users")
+    .where({ organization_id: orgId })
+    .select("id");
+  const employeeIds = employeesInOrg.map((employee: any) => employee.id);
+  if (employeeIds.length === 0) {
+    return {
+      data: [],
+      total: 0,
+      page,
+      perPage: limit,
+      totalPages: 0,
+    };
+  }
+  filters.employee_id = employeeIds;
+
   if (params.status) {
     // "active" is a virtual group (matches the dashboard's Active Exits count):
     // any exit still in progress, i.e. not completed/cancelled. Expands to a
@@ -193,31 +213,21 @@ export async function listExits(
   });
 
   // Enrich with employee names from empcloud
-  const empDb = getEmpCloudDB();
-  const employeeIds = [...new Set(result.data.map((e) => e.employee_id))];
-  if (employeeIds.length > 0) {
-    const employees = await empDb("users")
-      .whereIn("id", employeeIds)
-      .select("id", "first_name", "last_name", "email", "emp_code", "designation", "department_id");
-
-    const empMap = new Map(employees.map((e: any) => [e.id, e]));
-
-    const enriched = result.data.map((exit) => ({
-      ...exit,
-      employee: empMap.get(exit.employee_id) || null,
-    }));
-
-    return {
-      data: enriched,
-      total: result.total,
-      page: result.page,
-      perPage: result.limit,
-      totalPages: result.totalPages,
-    };
-  }
+  const pageEmployeeIds = [...new Set(result.data.map((exit) => exit.employee_id))];
+  const employees = pageEmployeeIds.length
+    ? await empDb("users")
+        .where({ organization_id: orgId })
+        .whereIn("id", pageEmployeeIds)
+        .select("id", "first_name", "last_name", "email", "emp_code", "designation", "department_id")
+    : [];
+  const empMap = new Map(employees.map((employee: any) => [Number(employee.id), employee]));
+  const enriched = result.data.map((exit) => ({
+    ...exit,
+    employee: empMap.get(Number(exit.employee_id)) || null,
+  }));
 
   return {
-    data: result.data,
+    data: enriched,
     total: result.total,
     page: result.page,
     perPage: result.limit,
