@@ -90,6 +90,9 @@ export async function updateProfile(
 function mysqlRows<T>(result: any): T[] {
   return Array.isArray(result) && Array.isArray(result[0]) ? result[0] : result;
 }
+
+const EMPLOYEE_LOOKUP_BATCH_SIZE = 500;
+
 export async function listAlumni(
   orgId: number,
   params: { search?: string; page?: number; perPage?: number },
@@ -99,66 +102,57 @@ export async function listAlumni(
   const page = params.page || 1;
   const perPage = params.perPage || 20;
   const offset = (page - 1) * perPage;
-  const search = params.search?.trim();
-  const searchTerm = search ? `%${search}%` : undefined;
-  let matchingEmployeeIds: number[] = [];
+  const search = params.search?.trim().toLocaleLowerCase();
 
-  // EmpCloud users are read through their configured connection. A hard-coded
-  // cross-schema join fails when the master schema name or DB permissions vary.
-  if (searchTerm) {
-    const matchingUsers = await empDb("users")
-      .where({ organization_id: orgId })
-      .where((query: any) =>
-        query
-          .where("first_name", "like", searchTerm)
-          .orWhere("last_name", "like", searchTerm)
-          .orWhere("email", "like", searchTerm),
-      )
-      .select("id");
-    matchingEmployeeIds = matchingUsers.map((user: { id: number }) => Number(user.id));
-  }
-
-  const userMatchSql = matchingEmployeeIds.length
-    ? ` OR ap.employee_id IN (${matchingEmployeeIds.map(() => "?").join(", ")})`
-    : "";
-  const profileWhereSql = searchTerm
-    ? `AND (ap.personal_email LIKE ? OR ap.last_designation LIKE ?${userMatchSql})`
-    : "";
-  const profileParams: any[] = [orgId];
-  if (searchTerm) profileParams.push(searchTerm, searchTerm, ...matchingEmployeeIds);
-
-  const rows = await db.raw<any>(
-    `SELECT ap.*
-     FROM alumni_profiles ap
-     WHERE ap.organization_id = ? AND ap.opted_in = 1 ${profileWhereSql}
-     ORDER BY ap.created_at DESC
-     LIMIT ? OFFSET ?`,
-    [...profileParams, perPage, offset],
-  );
-  const countRows = mysqlRows<{ total: number | string }>(await db.raw<any>(
-    `SELECT COUNT(*) as total FROM alumni_profiles ap
-     WHERE ap.organization_id = ? AND ap.opted_in = 1 ${profileWhereSql}`,
-    profileParams,
+  // Read profiles and employees through their configured DB connections. Only
+  // profiles with a corresponding EmpCloud user belong in the directory; this
+  // also avoids rendering deleted users as "Employee #<id>" cards.
+  const profiles = mysqlRows<any>(await db.raw<any>(
+    `SELECT * FROM alumni_profiles
+     WHERE organization_id = ? AND opted_in = 1
+     ORDER BY created_at DESC`,
+    [orgId],
   ));
-
-  const profiles = mysqlRows<any>(rows);
-  const employeeIds = [...new Set(profiles.map((profile: any) => Number(profile.employee_id)))];
-  const employees = employeeIds.length
-    ? await empDb("users")
-        .where({ organization_id: orgId })
-        .whereIn("id", employeeIds)
-        .select("id", "first_name", "last_name", "email")
-    : [];
+  const employeeIds = [...new Set(
+    profiles
+      .map((profile: any) => Number(profile.employee_id))
+      .filter((id: number) => Number.isFinite(id)),
+  )];
+  const employees: any[] = [];
+  for (let start = 0; start < employeeIds.length; start += EMPLOYEE_LOOKUP_BATCH_SIZE) {
+    const batch = employeeIds.slice(start, start + EMPLOYEE_LOOKUP_BATCH_SIZE);
+    employees.push(...await empDb("users")
+      .where({ organization_id: orgId })
+      .whereIn("id", batch)
+      .select("id", "first_name", "last_name", "email"));
+  }
   const employeeById = new Map(employees.map((employee: any) => [Number(employee.id), employee]));
-  const data = profiles.map((profile: any) => {
+  const filtered = profiles.flatMap((profile: any) => {
     const employee = employeeById.get(Number(profile.employee_id));
-    return {
+    if (!employee) return [];
+
+    const item = {
       ...profile,
-      first_name: employee?.first_name ?? null,
-      last_name: employee?.last_name ?? null,
-      work_email: employee?.email ?? null,
+      first_name: employee.first_name ?? null,
+      last_name: employee.last_name ?? null,
+      work_email: employee.email ?? null,
     };
+    if (!search) return [item];
+
+    const searchable = [
+      item.first_name,
+      item.last_name,
+      item.work_email,
+      item.personal_email,
+      item.last_designation,
+    ].filter(Boolean).join(" ").toLocaleLowerCase();
+    return searchable.includes(search) ? [item] : [];
   });
 
-  return { data, total: Number(countRows[0]?.total || 0), page, perPage };
+  return {
+    data: filtered.slice(offset, offset + perPage),
+    total: filtered.length,
+    page,
+    perPage,
+  };
 }
