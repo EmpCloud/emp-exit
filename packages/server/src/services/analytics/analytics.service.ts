@@ -11,6 +11,19 @@ function mysqlRows<T>(result: any): T[] {
   return Array.isArray(result) && Array.isArray(result[0]) ? result[0] : result;
 }
 
+const LOOKUP_BATCH_SIZE = 500;
+
+async function queryInBatches<T>(
+  ids: number[],
+  query: (batch: number[]) => PromiseLike<T[]>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let start = 0; start < ids.length; start += LOOKUP_BATCH_SIZE) {
+    rows.push(...(await query(ids.slice(start, start + LOOKUP_BATCH_SIZE))));
+  }
+  return rows;
+}
+
 function completeYearsBetween(startValue: string | Date, endValue: string | Date): number {
   const start = new Date(startValue);
   const end = new Date(endValue);
@@ -93,19 +106,23 @@ export async function getDepartmentTrends(orgId: number) {
   if (rows.length === 0) return [];
 
   const employeeIds = [...new Set(rows.map((row) => Number(row.employee_id)))];
-  const users = await empDb("users")
-    .where({ organization_id: orgId })
-    .whereIn("id", employeeIds)
-    .select("id", "department_id");
+  const users = await queryInBatches(employeeIds, (batch) =>
+    empDb("users")
+      .where({ organization_id: orgId })
+      .whereIn("id", batch)
+      .select("id", "department_id"),
+  );
   const departmentIds = [
     ...new Set(users.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
   ];
-  const departments = departmentIds.length
-    ? await empDb("organization_departments")
+  const departments = await queryInBatches(
+    departmentIds.map(Number),
+    (batch) =>
+      empDb("organization_departments")
         .where({ organization_id: orgId })
-        .whereIn("id", departmentIds)
-        .select("id", "name")
-    : [];
+        .whereIn("id", batch)
+        .select("id", "name"),
+  );
 
   const userDepartment = new Map(users.map((user: any) => [Number(user.id), user.department_id]));
   const departmentNames = new Map(
@@ -149,11 +166,13 @@ export async function getTenureDistribution(orgId: number) {
   if (rows.length === 0) return [];
 
   const employeeIds = [...new Set(rows.map((row) => Number(row.employee_id)))];
-  const users = await empDb("users")
-    .where({ organization_id: orgId })
-    .whereIn("id", employeeIds)
-    .whereNotNull("date_of_joining")
-    .select("id", "date_of_joining");
+  const users = await queryInBatches(employeeIds, (batch) =>
+    empDb("users")
+      .where({ organization_id: orgId })
+      .whereIn("id", batch)
+      .whereNotNull("date_of_joining")
+      .select("id", "date_of_joining"),
+  );
   const joiningDates = new Map(
     users.map((user: any) => [Number(user.id), user.date_of_joining as string | Date]),
   );

@@ -88,6 +88,19 @@ function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
 
+const LOOKUP_BATCH_SIZE = 500;
+
+async function queryInBatches<T>(
+  ids: number[],
+  query: (batch: number[]) => PromiseLike<T[]>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let start = 0; start < ids.length; start += LOOKUP_BATCH_SIZE) {
+    rows.push(...(await query(ids.slice(start, start + LOOKUP_BATCH_SIZE))));
+  }
+  return rows;
+}
+
 // ---------------------------------------------------------------------------
 // Calculate flight risk for a single employee
 // ---------------------------------------------------------------------------
@@ -445,20 +458,24 @@ export async function getHighRiskEmployees(
   const data = Array.isArray(rows) && Array.isArray(rows[0]) ? rows[0] : rows;
   if (!data.length) return [];
 
-  const employeeIds = [...new Set(data.map((row: any) => Number(row.employee_id)))];
-  const users = await empDb("users")
-    .where({ organization_id: orgId })
-    .whereIn("id", employeeIds)
-    .select("id", "first_name", "last_name", "email", "designation", "date_of_joining", "department_id");
+  const employeeIds: number[] = [...new Set<number>(data.map((row: any) => Number(row.employee_id)))];
+  const users = await queryInBatches(employeeIds, (batch) =>
+    empDb("users")
+      .where({ organization_id: orgId })
+      .whereIn("id", batch)
+      .select("id", "first_name", "last_name", "email", "designation", "date_of_joining", "department_id"),
+  );
   const departmentIds = [
     ...new Set(users.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
   ];
-  const departments = departmentIds.length
-    ? await empDb("organization_departments")
+  const departments = await queryInBatches(
+    departmentIds.map(Number),
+    (batch) =>
+      empDb("organization_departments")
         .where({ organization_id: orgId })
-        .whereIn("id", departmentIds)
-        .select("id", "name")
-    : [];
+        .whereIn("id", batch)
+        .select("id", "name"),
+  );
   const usersById = new Map(users.map((user: any) => [Number(user.id), user]));
   const departmentsById = new Map(
     departments.map((department: any) => [Number(department.id), String(department.name)]),
@@ -581,22 +598,24 @@ export async function getFlightRiskDashboard(orgId: number): Promise<DashboardSu
     [orgId],
   );
   const scoreData = Array.isArray(scoreRaw) && Array.isArray(scoreRaw[0]) ? scoreRaw[0] : scoreRaw;
-  const scoreEmployeeIds = [...new Set(scoreData.map((row: any) => Number(row.employee_id)))];
-  const scoreUsers = scoreEmployeeIds.length
-    ? await empDb("users")
+  const scoreEmployeeIds: number[] = [...new Set<number>(scoreData.map((row: any) => Number(row.employee_id)))];
+  const scoreUsers = await queryInBatches(scoreEmployeeIds, (batch) =>
+    empDb("users")
         .where({ organization_id: orgId })
-        .whereIn("id", scoreEmployeeIds)
-        .select("id", "department_id")
-    : [];
+        .whereIn("id", batch)
+        .select("id", "department_id"),
+  );
   const scoreDepartmentIds = [
     ...new Set(scoreUsers.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
   ];
-  const scoreDepartments = scoreDepartmentIds.length
-    ? await empDb("organization_departments")
+  const scoreDepartments = await queryInBatches(
+    scoreDepartmentIds.map(Number),
+    (batch) =>
+      empDb("organization_departments")
         .where({ organization_id: orgId })
-        .whereIn("id", scoreDepartmentIds)
-        .select("id", "name")
-    : [];
+        .whereIn("id", batch)
+        .select("id", "name"),
+  );
   const userDepartments = new Map(
     scoreUsers.map((user: any) => [Number(user.id), user.department_id]),
   );

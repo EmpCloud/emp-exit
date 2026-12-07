@@ -27,7 +27,8 @@ import {
 } from "recharts";
 import { apiGet, apiPost } from "@/api/client";
 import toast from "react-hot-toast";
-import { LoadingState } from "@/components/ui/States";
+import { ErrorState, LoadingState } from "@/components/ui/States";
+import { Button } from "@/components/ui/Button";
 import type {
   FlightRiskDashboard,
   HighRiskEmployee,
@@ -281,11 +282,13 @@ export function AttritionPredictionPage() {
   const [highRisk, setHighRisk] = useState<HighRiskEmployee[]>([]);
   const [trends, setTrends] = useState<PredictionTrend[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [calculating, setCalculating] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState<HighRiskEmployee | null>(null);
 
   async function fetchData() {
     setLoading(true);
+    setLoadError(null);
     try {
       const results = await Promise.allSettled([
         apiGet<FlightRiskDashboard>("/predictions/dashboard"),
@@ -300,6 +303,10 @@ export function AttritionPredictionPage() {
       if (dashRes?.success) setDashboard(dashRes.data!);
       if (hrRes?.success) setHighRisk(hrRes.data || []);
       if (trendRes?.success) setTrends(trendRes.data || []);
+
+      if (dashResult.status === "rejected" || !dashRes?.success) {
+        setLoadError("We couldn't load flight risk data. Check your connection and try again.");
+      }
 
       const failureCount = results.filter((result) => result.status === "rejected").length;
       if (failureCount === results.length) {
@@ -335,6 +342,20 @@ export function AttritionPredictionPage() {
 
   if (loading) {
     return <LoadingState label="Loading flight risk insights" />;
+  }
+
+  if (loadError && !dashboard) {
+    return (
+      <div className="app-page">
+        <div className="surface-card">
+          <ErrorState
+            title="Flight risk data unavailable"
+            description={loadError}
+            action={<Button onClick={fetchData}>Try again</Button>}
+          />
+        </div>
+      </div>
+    );
   }
 
   const noData =
