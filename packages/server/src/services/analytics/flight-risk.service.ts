@@ -88,6 +88,19 @@ function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
 
+const LOOKUP_BATCH_SIZE = 500;
+
+async function queryInBatches<T>(
+  ids: number[],
+  query: (batch: number[]) => PromiseLike<T[]>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let start = 0; start < ids.length; start += LOOKUP_BATCH_SIZE) {
+    rows.push(...(await query(ids.slice(start, start + LOOKUP_BATCH_SIZE))));
+  }
+  return rows;
+}
+
 // ---------------------------------------------------------------------------
 // Calculate flight risk for a single employee
 // ---------------------------------------------------------------------------
@@ -425,6 +438,7 @@ export async function getHighRiskEmployees(
   threshold = 70,
 ): Promise<HighRiskEmployee[]> {
   const db = getDB();
+  const empDb = getEmpCloudDB();
 
   const rows = await db.raw<any>(
     `SELECT
@@ -432,16 +446,8 @@ export async function getHighRiskEmployees(
        frs.score,
        frs.risk_level,
        frs.factors,
-       frs.calculated_at,
-       u.first_name,
-       u.last_name,
-       u.email,
-       u.designation,
-       u.date_of_joining,
-       d.name AS department_name
+       frs.calculated_at
      FROM flight_risk_scores frs
-     LEFT JOIN empcloud.users u ON u.id = frs.employee_id
-     LEFT JOIN empcloud.organization_departments d ON d.id = u.department_id
      WHERE frs.organization_id = ?
        AND frs.score >= ?
      ORDER BY frs.score DESC
@@ -450,20 +456,49 @@ export async function getHighRiskEmployees(
   );
 
   const data = Array.isArray(rows) && Array.isArray(rows[0]) ? rows[0] : rows;
+  if (!data.length) return [];
 
-  return data.map((r: any) => ({
-    employee_id: r.employee_id,
-    first_name: r.first_name,
-    last_name: r.last_name,
-    email: r.email,
-    designation: r.designation,
-    department_name: r.department_name,
-    date_of_joining: r.date_of_joining,
-    score: r.score,
-    risk_level: r.risk_level as RiskLevel,
-    factors: typeof r.factors === "string" ? JSON.parse(r.factors) : r.factors || [],
-    calculated_at: r.calculated_at,
-  }));
+  const employeeIds: number[] = [...new Set<number>(data.map((row: any) => Number(row.employee_id)))];
+  const users = await queryInBatches(employeeIds, (batch) =>
+    empDb("users")
+      .where({ organization_id: orgId })
+      .whereIn("id", batch)
+      .select("id", "first_name", "last_name", "email", "designation", "date_of_joining", "department_id"),
+  );
+  const departmentIds = [
+    ...new Set(users.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
+  ];
+  const departments = await queryInBatches(
+    departmentIds.map(Number),
+    (batch) =>
+      empDb("organization_departments")
+        .where({ organization_id: orgId })
+        .whereIn("id", batch)
+        .select("id", "name"),
+  );
+  const usersById = new Map(users.map((user: any) => [Number(user.id), user]));
+  const departmentsById = new Map(
+    departments.map((department: any) => [Number(department.id), String(department.name)]),
+  );
+
+  return data.map((r: any) => {
+    const user = usersById.get(Number(r.employee_id));
+    return {
+      employee_id: r.employee_id,
+      first_name: user?.first_name || "",
+      last_name: user?.last_name || "",
+      email: user?.email || "",
+      designation: user?.designation || null,
+      department_name: user?.department_id == null
+        ? null
+        : departmentsById.get(Number(user.department_id)) || null,
+      date_of_joining: user?.date_of_joining || null,
+      score: r.score,
+      risk_level: r.risk_level as RiskLevel,
+      factors: typeof r.factors === "string" ? JSON.parse(r.factors) : r.factors || [],
+      calculated_at: r.calculated_at,
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -556,27 +591,58 @@ export async function getFlightRiskDashboard(orgId: number): Promise<DashboardSu
 
   const highRiskCount = (distMap["high"] || 0) + (distMap["critical"] || 0);
 
-  const deptRaw = await db.raw<any>(
-    `SELECT
-       COALESCE(d.name, 'Unknown') AS department,
-       AVG(frs.score) AS avg_score,
-       COUNT(*) AS employee_count
-     FROM flight_risk_scores frs
-     LEFT JOIN empcloud.users u ON u.id = frs.employee_id
-     LEFT JOIN empcloud.organization_departments d ON d.id = u.department_id
-     WHERE frs.organization_id = ?
-     GROUP BY department
-     ORDER BY avg_score DESC`,
+  const scoreRaw = await db.raw<any>(
+    `SELECT employee_id, score
+     FROM flight_risk_scores
+     WHERE organization_id = ?`,
     [orgId],
   );
-  const deptData = Array.isArray(deptRaw) && Array.isArray(deptRaw[0]) ? deptRaw[0] : deptRaw;
-
-  const departmentBreakdown = deptData.map((r: any) => ({
-    department: r.department,
-    avgScore: Math.round(Number(r.avg_score)),
-    employeeCount: Number(r.employee_count),
-    riskLevel: scoreToRiskLevel(Math.round(Number(r.avg_score))),
-  }));
+  const scoreData = Array.isArray(scoreRaw) && Array.isArray(scoreRaw[0]) ? scoreRaw[0] : scoreRaw;
+  const scoreEmployeeIds: number[] = [...new Set<number>(scoreData.map((row: any) => Number(row.employee_id)))];
+  const scoreUsers = await queryInBatches(scoreEmployeeIds, (batch) =>
+    empDb("users")
+        .where({ organization_id: orgId })
+        .whereIn("id", batch)
+        .select("id", "department_id"),
+  );
+  const scoreDepartmentIds = [
+    ...new Set(scoreUsers.map((user: any) => user.department_id).filter((id: unknown) => id != null)),
+  ];
+  const scoreDepartments = await queryInBatches(
+    scoreDepartmentIds.map(Number),
+    (batch) =>
+      empDb("organization_departments")
+        .where({ organization_id: orgId })
+        .whereIn("id", batch)
+        .select("id", "name"),
+  );
+  const userDepartments = new Map(
+    scoreUsers.map((user: any) => [Number(user.id), user.department_id]),
+  );
+  const departmentNames = new Map(
+    scoreDepartments.map((department: any) => [Number(department.id), String(department.name)]),
+  );
+  const departmentScores = new Map<string, number[]>();
+  for (const row of scoreData) {
+    const departmentId = userDepartments.get(Number(row.employee_id));
+    const department = departmentId == null
+      ? "Unknown"
+      : departmentNames.get(Number(departmentId)) || "Unknown";
+    const scores = departmentScores.get(department) || [];
+    scores.push(Number(row.score));
+    departmentScores.set(department, scores);
+  }
+  const departmentBreakdown = Array.from(departmentScores.entries())
+    .map(([department, scores]) => {
+      const avgScore = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length);
+      return {
+        department,
+        avgScore,
+        employeeCount: scores.length,
+        riskLevel: scoreToRiskLevel(avgScore),
+      };
+    })
+    .sort((a, b) => b.avgScore - a.avgScore);
 
   // Count the factors driving risk across anyone who is at least moderately at
   // risk (score >= 40, factor impact >= 40). The previous thresholds (>= 60 on

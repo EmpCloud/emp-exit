@@ -301,6 +301,46 @@
     "dark": "ダーク",
     "system": "システム"
   },
+  "fnfList": {
+    "title": "最終精算",
+    "subtitle": "最終精算の計算、承認、支払いを管理します。",
+    "allStatuses": "すべてのステータス",
+    "loading": "精算を読み込み中",
+    "count_one": "{{count}}件の精算",
+    "count_other": "{{count}}件の精算",
+    "emptyTitle": "最終精算はまだありません",
+    "emptyDescription": "精算は退職申請から作成されます。退職申請を開き、最終精算を計算してください。",
+    "viewExits": "退職申請を表示",
+    "view": "表示",
+    "workflow": "精算ワークフロー",
+    "status": { "draft": "下書き", "calculated": "計算済み", "approved": "承認済み", "paid": "支払済み" },
+    "table": { "employee": "従業員", "lastWorkingDate": "最終勤務日", "netPayable": "正味支払額", "status": "ステータス", "actions": "操作" }
+  },
+  "interviews": {
+    "title": "退職面談",
+    "subtitle": "予定されている退職面談を表示・管理します。",
+    "manageTemplates": "テンプレートを管理",
+    "allStatuses": "すべてのステータス",
+    "loading": "面談を読み込み中",
+    "count_one": "{{count}}件の面談",
+    "count_other": "{{count}}件の面談",
+    "emptyTitle": "退職面談はまだありません",
+    "emptyDescription": "面談は退職申請から予定されます。退職申請を開き、面談タブから予定を設定してください。",
+    "viewExits": "退職申請を表示",
+    "view": "表示",
+    "status": {
+      "scheduled": "予定済み",
+      "completed": "完了",
+      "skipped": "スキップ"
+    },
+    "table": {
+      "employee": "従業員",
+      "scheduled": "予定日",
+      "rating": "評価",
+      "status": "ステータス",
+      "actions": "操作"
+    }
+  },
   "exitTypes": {
     "resignation": "自己都合退職",
     "termination": "解雇",

@@ -53,16 +53,24 @@ export function AnalyticsPage() {
   async function fetchAll() {
     setLoading(true);
     setError(null);
-    try {
-      const [attrRes, reasonRes, deptRes, tenureRes, npsRes] = await Promise.all([
+    const results = await Promise.allSettled([
         apiGet<any[]>("/analytics/attrition"),
         apiGet<any[]>("/analytics/reasons"),
         apiGet<any[]>("/analytics/departments"),
         apiGet<any[]>("/analytics/tenure"),
         apiGet<any>("/analytics/nps"),
-      ]);
-      if (attrRes.success) setAttrition(attrRes.data || []);
-      if (reasonRes.success) {
+    ]);
+
+    try {
+      const [attrResult, reasonResult, deptResult, tenureResult, npsResult] = results;
+      const attrRes = attrResult.status === "fulfilled" ? attrResult.value : null;
+      const reasonRes = reasonResult.status === "fulfilled" ? reasonResult.value : null;
+      const deptRes = deptResult.status === "fulfilled" ? deptResult.value : null;
+      const tenureRes = tenureResult.status === "fulfilled" ? tenureResult.value : null;
+      const npsRes = npsResult.status === "fulfilled" ? npsResult.value : null;
+
+      if (attrRes?.success) setAttrition(attrRes.data || []);
+      if (reasonRes?.success) {
         setReasons(
           (reasonRes.data || []).map((r: any) => ({
             ...r,
@@ -71,7 +79,7 @@ export function AnalyticsPage() {
           })),
         );
       }
-      if (deptRes.success) {
+      if (deptRes?.success) {
         // Transform to per-department totals
         const deptMap = new Map<string, number>();
         for (const row of deptRes.data || []) {
@@ -82,7 +90,7 @@ export function AnalyticsPage() {
           Array.from(deptMap.entries()).map(([department, count]) => ({ department, count })),
         );
       }
-      if (tenureRes.success) {
+      if (tenureRes?.success) {
         setTenure(
           (tenureRes.data || []).map((t: any) => ({
             bucket: t.bucket,
@@ -90,8 +98,16 @@ export function AnalyticsPage() {
           })),
         );
       }
-      if (npsRes.success) {
+      if (npsRes?.success) {
         setNps(npsRes.data);
+      }
+
+      const failureCount = results.filter((result) => result.status === "rejected").length;
+      if (failureCount === results.length) {
+        setError("We couldn't load the exit analytics. Check your connection and try again.");
+        toast.error("Failed to load analytics data");
+      } else if (failureCount > 0) {
+        toast.error("Some analytics could not be loaded");
       }
     } catch {
       setError("We couldn't load the exit analytics. Check your connection and try again.");

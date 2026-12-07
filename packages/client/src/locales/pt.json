@@ -301,6 +301,46 @@
     "dark": "Escuro",
     "system": "Sistema"
   },
+  "fnfList": {
+    "title": "Acertos finais",
+    "subtitle": "Gerencie cálculos, aprovações e pagamentos do acerto final.",
+    "allStatuses": "Todos os status",
+    "loading": "Carregando acertos",
+    "count_one": "{{count}} acerto",
+    "count_other": "{{count}} acertos",
+    "emptyTitle": "Ainda não há acertos finais",
+    "emptyDescription": "Os acertos são criados a partir de uma solicitação de desligamento. Abra um desligamento e calcule o acerto final.",
+    "viewExits": "Ver desligamentos",
+    "view": "Ver",
+    "workflow": "Fluxo do acerto",
+    "status": { "draft": "Rascunho", "calculated": "Calculado", "approved": "Aprovado", "paid": "Pago" },
+    "table": { "employee": "Funcionário", "lastWorkingDate": "Último dia de trabalho", "netPayable": "Valor líquido", "status": "Status", "actions": "Ações" }
+  },
+  "interviews": {
+    "title": "Entrevistas de desligamento",
+    "subtitle": "Consulte e gerencie as entrevistas de desligamento agendadas.",
+    "manageTemplates": "Gerenciar modelos",
+    "allStatuses": "Todos os status",
+    "loading": "Carregando entrevistas",
+    "count_one": "{{count}} entrevista",
+    "count_other": "{{count}} entrevistas",
+    "emptyTitle": "Ainda não há entrevistas de desligamento",
+    "emptyDescription": "As entrevistas são agendadas em uma solicitação de desligamento. Abra um desligamento e use a guia Entrevista para agendar uma.",
+    "viewExits": "Ver desligamentos",
+    "view": "Ver",
+    "status": {
+      "scheduled": "Agendada",
+      "completed": "Concluída",
+      "skipped": "Ignorada"
+    },
+    "table": {
+      "employee": "Funcionário",
+      "scheduled": "Agendada",
+      "rating": "Avaliação",
+      "status": "Status",
+      "actions": "Ações"
+    }
+  },
   "exitTypes": {
     "resignation": "Pedido de demissão",
     "termination": "Demissão",
