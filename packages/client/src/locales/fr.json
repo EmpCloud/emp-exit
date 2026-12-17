@@ -357,5 +357,33 @@
     "fnfProcessed": "FnF traité",
     "completed": "Terminé",
     "cancelled": "Annulé"
+  },
+  "login": {
+    "eyebrow": "Départ des employés",
+    "heroTitle": "Simplifiez la gestion des départs des employés",
+    "heroDescription": "Gérez les démissions, validations, transferts de connaissances et soldes de tout compte au même endroit.",
+    "capabilities": "Fonctionnalités d’EMP Exit",
+    "subtitle": "Connectez-vous pour gérer les départs des employés",
+    "features": {
+      "workflows": "Processus de départ",
+      "clearance": "Suivi des validations",
+      "knowledge": "Transfert de connaissances",
+      "settlement": "Solde de tout compte",
+      "interviews": "Entretiens de départ",
+      "alumni": "Réseau des anciens employés",
+      "letters": "Génération de courriers",
+      "analytics": "Analyses"
+    },
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion en cours…",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "failed": "Échec de la connexion",
+    "credentialsFailed": "Échec de la connexion. Vérifiez vos identifiants.",
+    "welcomeUser": "Bon retour, {{name}} !",
+    "footer": "Une solution de l’écosystème EMP HRMS"
   }
 }

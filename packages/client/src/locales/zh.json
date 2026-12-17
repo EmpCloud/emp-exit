@@ -357,5 +357,33 @@
     "fnfProcessed": "最终结算已处理",
     "completed": "已完成",
     "cancelled": "已取消"
+  },
+  "login": {
+    "eyebrow": "员工离职管理",
+    "heroTitle": "简化员工离职管理",
+    "heroDescription": "在一处管理辞职、离职审批、知识交接和最终结算。",
+    "capabilities": "EMP Exit功能",
+    "subtitle": "登录以管理员工离职",
+    "features": {
+      "workflows": "离职流程",
+      "clearance": "离职审批跟踪",
+      "knowledge": "知识交接",
+      "settlement": "最终结算",
+      "interviews": "离职面谈",
+      "alumni": "离职员工网络",
+      "letters": "信函生成",
+      "analytics": "分析"
+    },
+    "email": "电子邮箱",
+    "password": "密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "signIn": "登录",
+    "signingIn": "正在登录…",
+    "sessionExpired": "您的会话已过期。请重新登录。",
+    "failed": "登录失败",
+    "credentialsFailed": "登录失败。请检查您的凭据。",
+    "welcomeUser": "欢迎回来，{{name}}！",
+    "footer": "EMP HRMS生态系统的一部分"
   }
 }

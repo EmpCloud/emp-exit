@@ -357,5 +357,33 @@
     "fnfProcessed": "FnF bearbeitet",
     "completed": "Abgeschlossen",
     "cancelled": "Storniert"
+  },
+  "login": {
+    "eyebrow": "Mitarbeiteraustritt",
+    "heroTitle": "Mitarbeiteraustritte einfacher verwalten",
+    "heroDescription": "Verwalte Kündigungen, Freigaben, Wissenstransfer und Endabrechnungen an einem Ort.",
+    "capabilities": "Funktionen von EMP Exit",
+    "subtitle": "Melde dich an, um Mitarbeiteraustritte zu verwalten",
+    "features": {
+      "workflows": "Austrittsabläufe",
+      "clearance": "Freigaben nachverfolgen",
+      "knowledge": "Wissenstransfer",
+      "settlement": "Endabrechnung",
+      "interviews": "Austrittsgespräche",
+      "alumni": "Ehemaligennetzwerk",
+      "letters": "Schreiben erstellen",
+      "analytics": "Analysen"
+    },
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort ausblenden",
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung läuft…",
+    "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "failed": "Anmeldung fehlgeschlagen",
+    "credentialsFailed": "Anmeldung fehlgeschlagen. Prüfe deine Zugangsdaten.",
+    "welcomeUser": "Willkommen zurück, {{name}}!",
+    "footer": "Teil des EMP HRMS-Ökosystems"
   }
 }

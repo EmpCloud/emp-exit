@@ -357,5 +357,33 @@
     "fnfProcessed": "FnF procesado",
     "completed": "Completada",
     "cancelled": "Cancelada"
+  },
+  "login": {
+    "eyebrow": "Desvinculación de empleados",
+    "heroTitle": "Simplifica la gestión de salidas de empleados",
+    "heroDescription": "Gestiona renuncias, autorizaciones, transferencia de conocimientos y liquidaciones finales en un solo lugar.",
+    "capabilities": "Funciones de EMP Exit",
+    "subtitle": "Inicia sesión para gestionar las salidas de empleados",
+    "features": {
+      "workflows": "Flujos de salida",
+      "clearance": "Seguimiento de autorizaciones",
+      "knowledge": "Transferencia de conocimientos",
+      "settlement": "Liquidación final",
+      "interviews": "Entrevistas de salida",
+      "alumni": "Red de exempleados",
+      "letters": "Generación de cartas",
+      "analytics": "Análisis"
+    },
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "sessionExpired": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+    "failed": "No se pudo iniciar sesión",
+    "credentialsFailed": "No se pudo iniciar sesión. Comprueba tus credenciales.",
+    "welcomeUser": "¡Te damos la bienvenida de nuevo, {{name}}!",
+    "footer": "Parte del ecosistema EMP HRMS"
   }
 }

@@ -357,5 +357,33 @@
     "fnfProcessed": "FnF処理済み",
     "completed": "完了",
     "cancelled": "キャンセル済み"
+  },
+  "login": {
+    "eyebrow": "従業員の退職手続き",
+    "heroTitle": "従業員の退職管理をもっとスムーズに",
+    "heroDescription": "退職申請、承認、業務引継ぎ、最終精算を一か所で管理できます。",
+    "capabilities": "EMP Exitの機能",
+    "subtitle": "ログインして従業員の退職を管理しましょう",
+    "features": {
+      "workflows": "退職ワークフロー",
+      "clearance": "承認状況の追跡",
+      "knowledge": "業務引継ぎ",
+      "settlement": "最終精算",
+      "interviews": "退職面談",
+      "alumni": "退職者ネットワーク",
+      "letters": "書類作成",
+      "analytics": "分析"
+    },
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
+    "signIn": "ログイン",
+    "signingIn": "ログイン中…",
+    "sessionExpired": "セッションの有効期限が切れました。再度ログインしてください。",
+    "failed": "ログインに失敗しました",
+    "credentialsFailed": "ログインに失敗しました。認証情報を確認してください。",
+    "welcomeUser": "おかえりなさい、{{name}}さん！",
+    "footer": "EMP HRMSエコシステムの一部"
   }
 }

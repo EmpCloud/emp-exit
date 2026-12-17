@@ -210,6 +210,19 @@
     @apply min-h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground shadow-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/75 hover:border-muted-foreground/40 focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
+  .login-shell input[type="password"]::-ms-reveal {
+    display: none;
+  }
+
+  /* Keep login fields identifiable against the dark surface, including hover. */
+  .dark .login-shell .control {
+    @apply border-slate-500 shadow-none placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-300 focus:ring-brand-300/20 focus-visible:ring-offset-0;
+  }
+
+  .dark .login-shell .control[aria-invalid="true"] {
+    @apply border-red-400 focus:border-red-400 focus:ring-red-400/20;
+  }
+
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-foreground;
   }

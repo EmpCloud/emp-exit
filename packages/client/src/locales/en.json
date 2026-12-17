@@ -357,5 +357,33 @@
     "fnfProcessed": "FnF Processed",
     "completed": "Completed",
     "cancelled": "Cancelled"
+  },
+  "login": {
+    "eyebrow": "Employee offboarding",
+    "heroTitle": "Streamline employee exit management",
+    "heroDescription": "Manage resignations, clearances, knowledge transfer, and final settlements in one place.",
+    "capabilities": "EMP Exit capabilities",
+    "subtitle": "Sign in to manage employee exits",
+    "features": {
+      "workflows": "Exit workflows",
+      "clearance": "Clearance tracking",
+      "knowledge": "Knowledge transfer",
+      "settlement": "Final settlement",
+      "interviews": "Exit interviews",
+      "alumni": "Alumni network",
+      "letters": "Letter generation",
+      "analytics": "Analytics"
+    },
+    "email": "Email address",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "failed": "Login failed",
+    "credentialsFailed": "Login failed. Check your credentials.",
+    "welcomeUser": "Welcome back, {{name}}!",
+    "footer": "Part of the EMP HRMS ecosystem"
   }
 }
