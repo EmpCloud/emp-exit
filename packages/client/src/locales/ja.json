@@ -143,6 +143,9 @@
     "absconding": "無断退職"
   },
   "exitList": {
+    "clearFilters": "フィルターを解除",
+    "loadError": "退職申請を読み込めませんでした",
+    "loadErrorDescription": "もう一度お試しください。",
     "title": "退職申請",
     "subtitle": "従業員のすべての退職申請を表示・管理します。",
     "initiate": "退職を開始",

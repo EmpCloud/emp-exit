@@ -143,6 +143,9 @@
     "absconding": "Unentschuldigtes Fernbleiben"
   },
   "exitList": {
+    "clearFilters": "Filter zurücksetzen",
+    "loadError": "Die Austrittsanträge konnten nicht geladen werden",
+    "loadErrorDescription": "Versuchen Sie es erneut, um die Liste zu aktualisieren.",
     "title": "Austrittsanträge",
     "subtitle": "Alle Austrittsanträge von Mitarbeitenden anzeigen und verwalten.",
     "initiate": "Austritt einleiten",

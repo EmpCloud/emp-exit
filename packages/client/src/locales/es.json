@@ -143,6 +143,9 @@
     "absconding": "Abandono"
   },
   "exitList": {
+    "clearFilters": "Borrar filtros",
+    "loadError": "No se pudieron cargar las solicitudes de salida",
+    "loadErrorDescription": "Inténtalo de nuevo para actualizar la lista.",
     "title": "Solicitudes de salida",
     "subtitle": "Consulta y gestiona todas las solicitudes de salida de empleados.",
     "initiate": "Iniciar salida",

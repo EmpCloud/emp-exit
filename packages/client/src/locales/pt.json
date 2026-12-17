@@ -143,6 +143,9 @@
     "absconding": "Abandono"
   },
   "exitList": {
+    "clearFilters": "Limpar filtros",
+    "loadError": "Não foi possível carregar as solicitações de desligamento",
+    "loadErrorDescription": "Tente novamente para atualizar esta lista.",
     "title": "Solicitações de desligamento",
     "subtitle": "Visualize e gerencie todas as solicitações de desligamento dos funcionários.",
     "initiate": "Iniciar saída",

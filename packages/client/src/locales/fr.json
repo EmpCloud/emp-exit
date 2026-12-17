@@ -143,6 +143,9 @@
     "absconding": "Abandon de poste"
   },
   "exitList": {
+    "clearFilters": "Effacer les filtres",
+    "loadError": "Impossible de charger les demandes de départ",
+    "loadErrorDescription": "Réessayez pour actualiser cette liste.",
     "title": "Demandes de départ",
     "subtitle": "Consultez et gérez toutes les demandes de départ des employés.",
     "initiate": "Initier un départ",

@@ -143,6 +143,9 @@
     "absconding": "Absconding"
   },
   "exitList": {
+    "clearFilters": "Clear filters",
+    "loadError": "Could not load exit requests",
+    "loadErrorDescription": "Try again to refresh this list.",
     "title": "Exit Requests",
     "subtitle": "View and manage all employee exit requests.",
     "initiate": "Initiate Exit",

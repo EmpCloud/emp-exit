@@ -143,6 +143,9 @@
     "absconding": "旷工离职"
   },
   "exitList": {
+    "clearFilters": "清除筛选",
+    "loadError": "无法加载离职申请",
+    "loadErrorDescription": "请重试以刷新列表。",
     "title": "离职申请",
     "subtitle": "查看并管理所有员工离职申请。",
     "initiate": "发起离职",
