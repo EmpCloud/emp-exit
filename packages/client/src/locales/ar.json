@@ -94,6 +94,9 @@
     "employee": "موظف"
   },
   "dashboard": {
+    "recentDescription": "أحدث طلبات المغادرة في مؤسستك.",
+    "loadError": "تعذر تحميل ملخص المغادرة",
+    "loadErrorDescription": "حاول مرة أخرى لتحديث الملخص.",
     "title": "لوحة التحكم",
     "subtitle": "نظرة عامة ومؤشرات إدارة المغادرة.",
     "statActiveExits": "حالات المغادرة النشطة",

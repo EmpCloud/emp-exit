@@ -94,6 +94,9 @@
     "employee": "Employee"
   },
   "dashboard": {
+    "recentDescription": "The latest exit requests across your organization.",
+    "loadError": "Could not load the exit overview",
+    "loadErrorDescription": "Try again to refresh the overview.",
     "title": "Dashboard",
     "subtitle": "Exit management overview and metrics.",
     "statActiveExits": "Active Exits",

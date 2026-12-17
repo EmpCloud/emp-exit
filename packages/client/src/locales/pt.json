@@ -94,6 +94,9 @@
     "employee": "Funcionário"
   },
   "dashboard": {
+    "recentDescription": "As solicitações de desligamento mais recentes da sua organização.",
+    "loadError": "Não foi possível carregar o resumo de desligamentos",
+    "loadErrorDescription": "Tente novamente para atualizar o resumo.",
     "title": "Painel",
     "subtitle": "Visão geral e métricas da gestão de desligamentos.",
     "statActiveExits": "Saídas ativas",

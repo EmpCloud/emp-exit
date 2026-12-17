@@ -94,6 +94,9 @@
     "employee": "Empleado"
   },
   "dashboard": {
+    "recentDescription": "Las últimas solicitudes de salida de tu organización.",
+    "loadError": "No se pudo cargar el resumen de salidas",
+    "loadErrorDescription": "Inténtalo de nuevo para actualizar el resumen.",
     "title": "Panel",
     "subtitle": "Resumen y métricas de la gestión de salidas.",
     "statActiveExits": "Salidas activas",

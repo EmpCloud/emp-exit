@@ -94,6 +94,9 @@
     "employee": "従業員"
   },
   "dashboard": {
+    "recentDescription": "組織内の最新の退職申請。",
+    "loadError": "退職の概要を読み込めませんでした",
+    "loadErrorDescription": "もう一度お試しください。",
     "title": "ダッシュボード",
     "subtitle": "退職管理の概要と指標。",
     "statActiveExits": "進行中の退職",

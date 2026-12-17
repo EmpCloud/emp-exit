@@ -94,6 +94,9 @@
     "employee": "Employé"
   },
   "dashboard": {
+    "recentDescription": "Les dernières demandes de départ de votre organisation.",
+    "loadError": "Impossible de charger le récapitulatif des départs",
+    "loadErrorDescription": "Réessayez pour actualiser le récapitulatif.",
     "title": "Tableau de bord",
     "subtitle": "Aperçu et indicateurs de la gestion des départs.",
     "statActiveExits": "Départs actifs",

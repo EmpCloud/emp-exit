@@ -94,6 +94,9 @@
     "employee": "Mitarbeiter"
   },
   "dashboard": {
+    "recentDescription": "Die neuesten Austrittsanträge in Ihrer Organisation.",
+    "loadError": "Die Austrittsübersicht konnte nicht geladen werden",
+    "loadErrorDescription": "Versuchen Sie es erneut, um die Übersicht zu aktualisieren.",
     "title": "Dashboard",
     "subtitle": "Überblick und Kennzahlen zum Austrittsmanagement.",
     "statActiveExits": "Aktive Austritte",

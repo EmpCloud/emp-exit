@@ -94,6 +94,9 @@
     "employee": "员工"
   },
   "dashboard": {
+    "recentDescription": "组织内最新的离职申请。",
+    "loadError": "无法加载离职概览",
+    "loadErrorDescription": "请重试以刷新概览。",
     "title": "仪表板",
     "subtitle": "离职管理概览和指标。",
     "statActiveExits": "进行中的离职",
