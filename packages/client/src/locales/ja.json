@@ -94,6 +94,9 @@
     "employee": "従業員"
   },
   "dashboard": {
+    "recentDescription": "組織内の最新の退職申請。",
+    "loadError": "退職の概要を読み込めませんでした",
+    "loadErrorDescription": "もう一度お試しください。",
     "title": "ダッシュボード",
     "subtitle": "退職管理の概要と指標。",
     "statActiveExits": "進行中の退職",
@@ -140,6 +143,9 @@
     "absconding": "無断退職"
   },
   "exitList": {
+    "clearFilters": "フィルターを解除",
+    "loadError": "退職申請を読み込めませんでした",
+    "loadErrorDescription": "もう一度お試しください。",
     "title": "退職申請",
     "subtitle": "従業員のすべての退職申請を表示・管理します。",
     "initiate": "退職を開始",
@@ -357,5 +363,33 @@
     "fnfProcessed": "FnF処理済み",
     "completed": "完了",
     "cancelled": "キャンセル済み"
+  },
+  "login": {
+    "eyebrow": "従業員の退職手続き",
+    "heroTitle": "従業員の退職管理をもっとスムーズに",
+    "heroDescription": "退職申請、承認、業務引継ぎ、最終精算を一か所で管理できます。",
+    "capabilities": "EMP Exitの機能",
+    "subtitle": "ログインして従業員の退職を管理しましょう",
+    "features": {
+      "workflows": "退職ワークフロー",
+      "clearance": "承認状況の追跡",
+      "knowledge": "業務引継ぎ",
+      "settlement": "最終精算",
+      "interviews": "退職面談",
+      "alumni": "退職者ネットワーク",
+      "letters": "書類作成",
+      "analytics": "分析"
+    },
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
+    "signIn": "ログイン",
+    "signingIn": "ログイン中…",
+    "sessionExpired": "セッションの有効期限が切れました。再度ログインしてください。",
+    "failed": "ログインに失敗しました",
+    "credentialsFailed": "ログインに失敗しました。認証情報を確認してください。",
+    "welcomeUser": "おかえりなさい、{{name}}さん！",
+    "footer": "EMP HRMSエコシステムの一部"
   }
 }

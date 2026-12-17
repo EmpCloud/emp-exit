@@ -94,6 +94,9 @@
     "employee": "Funcionário"
   },
   "dashboard": {
+    "recentDescription": "As solicitações de desligamento mais recentes da sua organização.",
+    "loadError": "Não foi possível carregar o resumo de desligamentos",
+    "loadErrorDescription": "Tente novamente para atualizar o resumo.",
     "title": "Painel",
     "subtitle": "Visão geral e métricas da gestão de desligamentos.",
     "statActiveExits": "Saídas ativas",
@@ -140,6 +143,9 @@
     "absconding": "Abandono"
   },
   "exitList": {
+    "clearFilters": "Limpar filtros",
+    "loadError": "Não foi possível carregar as solicitações de desligamento",
+    "loadErrorDescription": "Tente novamente para atualizar esta lista.",
     "title": "Solicitações de desligamento",
     "subtitle": "Visualize e gerencie todas as solicitações de desligamento dos funcionários.",
     "initiate": "Iniciar saída",
@@ -357,5 +363,33 @@
     "fnfProcessed": "FnF processado",
     "completed": "Concluído",
     "cancelled": "Cancelado"
+  },
+  "login": {
+    "eyebrow": "Desligamento de funcionários",
+    "heroTitle": "Simplifique a gestão de desligamentos",
+    "heroDescription": "Gerencie demissões, liberações, transferência de conhecimento e rescisões em um só lugar.",
+    "capabilities": "Recursos do EMP Exit",
+    "subtitle": "Entre para gerenciar desligamentos de funcionários",
+    "features": {
+      "workflows": "Fluxos de desligamento",
+      "clearance": "Acompanhamento de liberações",
+      "knowledge": "Transferência de conhecimento",
+      "settlement": "Rescisão final",
+      "interviews": "Entrevistas de desligamento",
+      "alumni": "Rede de ex-funcionários",
+      "letters": "Geração de cartas",
+      "analytics": "Análises"
+    },
+    "email": "Endereço de e-mail",
+    "password": "Senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "signIn": "Entrar",
+    "signingIn": "Entrando…",
+    "sessionExpired": "Sua sessão expirou. Entre novamente.",
+    "failed": "Falha no login",
+    "credentialsFailed": "Falha no login. Verifique suas credenciais.",
+    "welcomeUser": "Boas-vindas de volta, {{name}}!",
+    "footer": "Parte do ecossistema EMP HRMS"
   }
 }

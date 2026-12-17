@@ -94,6 +94,9 @@
     "employee": "Employee"
   },
   "dashboard": {
+    "recentDescription": "The latest exit requests across your organization.",
+    "loadError": "Could not load the exit overview",
+    "loadErrorDescription": "Try again to refresh the overview.",
     "title": "Dashboard",
     "subtitle": "Exit management overview and metrics.",
     "statActiveExits": "Active Exits",
@@ -140,6 +143,9 @@
     "absconding": "Absconding"
   },
   "exitList": {
+    "clearFilters": "Clear filters",
+    "loadError": "Could not load exit requests",
+    "loadErrorDescription": "Try again to refresh this list.",
     "title": "Exit Requests",
     "subtitle": "View and manage all employee exit requests.",
     "initiate": "Initiate Exit",
@@ -357,5 +363,33 @@
     "fnfProcessed": "FnF Processed",
     "completed": "Completed",
     "cancelled": "Cancelled"
+  },
+  "login": {
+    "eyebrow": "Employee offboarding",
+    "heroTitle": "Streamline employee exit management",
+    "heroDescription": "Manage resignations, clearances, knowledge transfer, and final settlements in one place.",
+    "capabilities": "EMP Exit capabilities",
+    "subtitle": "Sign in to manage employee exits",
+    "features": {
+      "workflows": "Exit workflows",
+      "clearance": "Clearance tracking",
+      "knowledge": "Knowledge transfer",
+      "settlement": "Final settlement",
+      "interviews": "Exit interviews",
+      "alumni": "Alumni network",
+      "letters": "Letter generation",
+      "analytics": "Analytics"
+    },
+    "email": "Email address",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "failed": "Login failed",
+    "credentialsFailed": "Login failed. Check your credentials.",
+    "welcomeUser": "Welcome back, {{name}}!",
+    "footer": "Part of the EMP HRMS ecosystem"
   }
 }
